@@ -5,6 +5,10 @@ CFLAGS += -Wall -Wextra -Werror -Wpedantic -Wshadow -Wstrict-prototypes \
           -Wno-unused-function -std=c11 -Isrc/libs -DTRY_VERSION=\"$(VERSION)\"
 LDFLAGS ?=
 
+PREFIX ?= /usr/local
+DESTDIR ?=
+BINDIR ?= $(PREFIX)/bin
+
 SRC_DIR = src
 OBJ_DIR = obj
 DIST_DIR = dist
@@ -31,7 +35,8 @@ clean:
 	rm -rf $(OBJ_DIR) $(DIST_DIR)
 
 install: $(BIN)
-	install -m 755 $(BIN) /usr/local/bin/try
+	install -d $(DESTDIR)$(BINDIR)
+	install -m 755 $(BIN) $(DESTDIR)$(BINDIR)/try
 
 # Fetch specs (clones if needed, pulls latest, creates upstream symlink)
 spec-update:

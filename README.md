@@ -27,17 +27,24 @@ Instantly navigate through all your experiment directories with:
 
 ```bash
 # Linux x86_64
-curl -sL https://github.com/tobi/try-cli/releases/latest/download/try-linux-x86_64.tar.gz | tar xz
+curl -sL https://github.com/tobi/try-cli/releases/latest/download/try-x86_64-linux.tar.gz | tar xz
+sudo mv try /usr/local/bin/
+
+# Linux aarch64
+curl -sL https://github.com/tobi/try-cli/releases/latest/download/try-aarch64-linux.tar.gz | tar xz
 sudo mv try /usr/local/bin/
 
 # macOS (Intel)
-curl -sL https://github.com/tobi/try-cli/releases/latest/download/try-darwin-x86_64.tar.gz | tar xz
+curl -sL https://github.com/tobi/try-cli/releases/latest/download/try-x86_64-darwin.tar.gz | tar xz
 sudo mv try /usr/local/bin/
 
 # macOS (Apple Silicon)
-curl -sL https://github.com/tobi/try-cli/releases/latest/download/try-darwin-aarch64.tar.gz | tar xz
+curl -sL https://github.com/tobi/try-cli/releases/latest/download/try-aarch64-darwin.tar.gz | tar xz
 sudo mv try /usr/local/bin/
 ```
+
+> Prefer not to use `sudo`? Install to a user-owned location instead, e.g.
+> `mkdir -p ~/.local/bin && mv try ~/.local/bin/` (ensure `~/.local/bin` is on `PATH`).
 
 ### Shell integration
 
@@ -55,7 +62,10 @@ echo 'eval (try init ~/src/tries | string collect)' >> ~/.config/fish/config.fis
 git clone https://github.com/tobi/try-cli.git
 cd try-cli
 make
-sudo make install
+sudo make install                  # installs to /usr/local/bin/try
+
+# No-sudo alternative — install into a user-owned PREFIX
+make PREFIX=$HOME/.local install   # installs to ~/.local/bin/try
 
 # Then add shell integration (see above)
 ```
